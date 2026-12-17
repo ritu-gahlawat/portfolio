@@ -1252,32 +1252,8 @@ section {
   color: var(--text-secondary);
   font-size: 0.95rem;
   line-height: 1.5;
-  margin-bottom: 2rem;
+  margin-bottom: 0;
   flex-grow: 1;
-}
-
-.project-links {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.project-link-btn {
-  flex: 1;
-  text-align: center;
-}
-
-.project-link-disabled {
-  color: var(--text-muted);
-  border-color: var(--border-glass);
-  background: rgba(255, 255, 255, 0.02);
-  cursor: default;
-}
-
-.project-link-disabled:hover {
-  transform: none;
-  background: rgba(255, 255, 255, 0.02);
-  border-color: var(--border-glass);
 }
 
 /* Industry Experience Timeline Card Styles */

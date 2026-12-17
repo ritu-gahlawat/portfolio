@@ -6,6 +6,8 @@ function runInitializers() {
   const initializers = [
     ['initNavbar', initNavbar],
     ['initHeroGreeting', initHeroGreeting],
+    ['initScrollReveal', initScrollReveal],
+    ['initSketchGallery', initSketchGallery],
     ['initScrollAnimations', initScrollAnimations],
     ['initContactForm', initContactForm],
     ['initBackToTop', initBackToTop]
@@ -145,7 +147,201 @@ function initHeroGreeting() {
 }
 
 /* ==========================================================================
-   3. Navigation Active Link Indicator on Scroll (Intersection Observer)
+   3. Scroll-Lit About Intro Paragraph
+   ========================================================================== */
+function initScrollReveal() {
+  const card = document.getElementById('about-intro-card');
+  const para = document.getElementById('about-intro-text');
+  if (!card || !para) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (prefersReduced && prefersReduced.matches) return;
+
+  const rawText = para.textContent.replace(/\s+/g, ' ').trim();
+  if (!rawText) return;
+
+  const tokens = rawText.split(/(\s+)/);
+  const wordSpans = [];
+  const fragment = document.createDocumentFragment();
+
+  tokens.forEach(token => {
+    if (!token) return;
+    if (/^\s+$/.test(token)) {
+      fragment.appendChild(document.createTextNode(token));
+    } else {
+      const span = document.createElement('span');
+      span.className = 'reveal-word';
+      span.textContent = token;
+      wordSpans.push(span);
+      fragment.appendChild(span);
+    }
+  });
+
+  // Highlight "working software" and "machine learning" in accent colour
+  for (let i = 0; i < wordSpans.length - 1; i++) {
+    const w1 = wordSpans[i].textContent.toLowerCase().replace(/[^a-z]/g, '');
+    const w2 = wordSpans[i + 1].textContent.toLowerCase().replace(/[^a-z]/g, '');
+    if ((w1 === 'working' && w2 === 'software') || (w1 === 'machine' && w2 === 'learning')) {
+      wordSpans[i].classList.add('reveal-accent');
+      wordSpans[i + 1].classList.add('reveal-accent');
+    }
+  }
+
+  para.textContent = '';
+  para.appendChild(fragment);
+
+  let rafPending = false;
+  let isVisible = false;
+
+  function updateReveal() {
+    rafPending = false;
+    const rect = para.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const center = rect.top + rect.height / 2;
+    const startY = vh * 0.92;
+    const endY = vh * 0.4;
+    const progress = Math.min(1, Math.max(0, (startY - center) / (startY - endY)));
+    const litCount = Math.round(progress * wordSpans.length);
+
+    for (let i = 0; i < wordSpans.length; i++) {
+      wordSpans[i].classList.toggle('is-lit', i < litCount);
+    }
+  }
+
+  function onScroll() {
+    if (!isVisible || rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(updateReveal);
+  }
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          isVisible = true;
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onScroll, { passive: true });
+          onScroll();
+        } else {
+          isVisible = false;
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onScroll);
+        }
+      });
+    }, { rootMargin: '80px 0px 80px 0px' });
+
+    observer.observe(card);
+  } else {
+    isVisible = true;
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  updateReveal();
+}
+
+/* ==========================================================================
+   4. Sketch Gallery & Native <dialog> Lightbox
+   ========================================================================== */
+function initSketchGallery() {
+  const strip = document.getElementById('sketch-strip');
+  const prevBtn = document.getElementById('sketch-prev-btn');
+  const nextBtn = document.getElementById('sketch-next-btn');
+  const dialog = document.getElementById('sketch-lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCaption = document.getElementById('lightbox-caption');
+  const lbClose = document.getElementById('lightbox-close-btn');
+  const lbPrev = document.getElementById('lightbox-prev-btn');
+  const lbNext = document.getElementById('lightbox-next-btn');
+
+  if (!strip) return;
+
+  const tiles = Array.from(strip.querySelectorAll('.sketch-tile'));
+  if (!tiles.length) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeIndex = 0;
+  let lastTrigger = null;
+
+  function scrollStrip(direction) {
+    const step = Math.max(240, Math.round(strip.clientWidth * 0.7));
+    const behavior = prefersReduced && prefersReduced.matches ? 'auto' : 'smooth';
+    if (typeof strip.scrollBy === 'function') {
+      strip.scrollBy({ left: direction * step, behavior });
+    } else {
+      strip.scrollLeft += direction * step;
+    }
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => scrollStrip(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => scrollStrip(1));
+
+  strip.addEventListener('keydown', (e) => {
+    if (e.target !== strip) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      scrollStrip(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      scrollStrip(1);
+    }
+  });
+
+  if (!dialog || !lbImg || !lbCaption || !lbClose || typeof dialog.showModal !== 'function') return;
+
+  function renderLightbox(idx) {
+    activeIndex = (idx + tiles.length) % tiles.length;
+    const tile = tiles[activeIndex];
+    const img = tile.querySelector('img');
+    if (!img) return;
+
+    lbImg.src = img.getAttribute('src') || '';
+    lbImg.alt = img.getAttribute('alt') || '';
+    if (img.hasAttribute('width')) lbImg.setAttribute('width', img.getAttribute('width'));
+    if (img.hasAttribute('height')) lbImg.setAttribute('height', img.getAttribute('height'));
+
+    const caption = tile.dataset.caption || '';
+    lbCaption.textContent = caption;
+    lbCaption.hidden = !caption;
+  }
+
+  tiles.forEach((tile, idx) => {
+    tile.addEventListener('click', () => {
+      lastTrigger = tile;
+      renderLightbox(idx);
+      if (!dialog.open) dialog.showModal();
+      lbClose.focus();
+    });
+  });
+
+  if (lbPrev) lbPrev.addEventListener('click', () => renderLightbox(activeIndex - 1));
+  if (lbNext) lbNext.addEventListener('click', () => renderLightbox(activeIndex + 1));
+  lbClose.addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) {
+      dialog.close();
+    }
+  });
+
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      renderLightbox(activeIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      renderLightbox(activeIndex + 1);
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  });
+}
+
+/* ==========================================================================
+   5. Navigation Active Link Indicator on Scroll (Intersection Observer)
    ========================================================================== */
 function initScrollAnimations() {
   const sections = document.querySelectorAll('section');

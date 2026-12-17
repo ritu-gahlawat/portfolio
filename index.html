@@ -232,22 +232,155 @@
           <h2 class="section-title">About Me</h2>
         </div>
 
-        <div class="about-grid">
-          <div class="about-bio">
-            <p>
-              I am a Computer Science student at Chandigarh University, graduating in 2027. I build practical software
-              applications and data-driven tools using Python, C++, and SQL, with a focus on clean implementation and
-              problem solving.
-            </p>
-            <p>
-              My experience includes building an AI hallucination detection platform during a team hackathon, developing
-              a customer support ticket tracker with an SLA dashboard, and co-authoring a research paper presented at
-              ICICC. I also completed web development industrial training at Chandigarh University and am seeking
-              full-time Software Developer and ML Engineer roles.
-            </p>
-          </div>
+        <div class="bento-grid">
+          <!-- Card A: Intro (span 8) -->
+          <article class="bento-card bento-intro" id="about-intro-card">
+            <h3 class="bento-label">Intro</h3>
+            <p class="bento-intro-text" id="about-intro-text">I&apos;m Ritu Gahlawat, a Computer Science student at Chandigarh University (B.E., 2027) who enjoys turning practical problems into working software. I build with Python, C++ and SQL, with a focus on data, automation and machine learning. I learn quickly, communicate clearly and work well in a team, and I&apos;m looking for a full-time entry-level software, AI or data role.</p>
+            <ul class="soft-pills" aria-label="Strengths">
+              <li class="soft-pill">Communication</li>
+              <li class="soft-pill">Analytical Thinking</li>
+              <li class="soft-pill">Team Collaboration</li>
+              <li class="soft-pill">Adaptability</li>
+            </ul>
+          </article>
+
+          <!-- Card B: At a glance (span 4) -->
+          <article class="bento-card bento-glance">
+            <h3 class="bento-label">At a glance</h3>
+            <dl class="glance-list">
+              <div class="glance-item">
+                <dt class="glance-term">Location</dt>
+                <dd class="glance-val">Mohali, Punjab, India</dd>
+              </div>
+              <div class="glance-item">
+                <dt class="glance-term">Education</dt>
+                <dd class="glance-val">B.E. Computer Science, 2027</dd>
+              </div>
+              <div class="glance-item">
+                <dt class="glance-term">Focus</dt>
+                <dd class="glance-val">Software, Data and Machine Learning</dd>
+              </div>
+              <div class="glance-item">
+                <dt class="glance-term">Status</dt>
+                <dd class="glance-val">Open to full-time roles</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Card C: Some context (span 5) -->
+          <article class="bento-card bento-context">
+            <h3 class="bento-label">Some context</h3>
+            <p class="bento-context-text">Professionally, I like to keep things clear and composed. With people I know well, I&apos;m a lot more relaxed and myself. Outside code, I&apos;ve always been into athletics and sports, and these days I draw random doodles and sketches. It calms me down and keeps my creative side sharp.</p>
+          </article>
+
+          <!-- Card D: I sketch (span 7) -->
+          <article class="bento-card bento-sketch">
+            <div class="sketch-card-header">
+              <div>
+                <h3 class="bento-label">I sketch</h3>
+                <p class="sketch-subtitle">Random drawings that keep me calm and creative.</p>
+              </div>
+              <div class="sketch-controls">
+                <button type="button" class="sketch-nav-btn" id="sketch-prev-btn" aria-label="Previous sketches">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <button type="button" class="sketch-nav-btn" id="sketch-next-btn" aria-label="Next sketches">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="sketch-strip" id="sketch-strip" tabindex="0" role="region" aria-label="Sketches gallery">
+              <button type="button" class="sketch-tile" data-sketch-index="0">
+                <img src="./assets/sketches/sketch-6-butterfly.webp" width="720" height="920" loading="lazy"
+                  decoding="async"
+                  alt="Pen drawing of a butterfly with one wing made of flowering branches, with small doodles around it"
+                  class="sketch-tile-img">
+              </button>
+
+              <button type="button" class="sketch-tile" data-sketch-index="1"
+                data-caption="What I Know vs. What I Feel">
+                <img src="./assets/sketches/sketch-2-know-vs-feel.webp" width="680" height="1100" loading="lazy"
+                  decoding="async"
+                  alt="Ink and colour drawing of a hand holding a brain reaching toward a hand holding a heart, labelled What I know versus What I feel"
+                  class="sketch-tile-img">
+                <span class="sketch-caption">What I Know vs. What I Feel</span>
+              </button>
+
+              <button type="button" class="sketch-tile" data-sketch-index="2">
+                <img src="./assets/sketches/sketch-5-doodle-page.webp" width="715" height="845" loading="lazy"
+                  decoding="async"
+                  alt="Pen doodle page with a girl, a swing under a tree branch, flowers, a bear, a ghost and ducks"
+                  class="sketch-tile-img">
+              </button>
+
+              <button type="button" class="sketch-tile" data-sketch-index="3" data-caption="My Emotions">
+                <img src="./assets/sketches/sketch-1-my-emotions.webp" width="900" height="788" loading="lazy"
+                  decoding="async"
+                  alt="Pen drawing of a stick figure writing with a giant pencil on a book titled My Emotions, covered in different face expressions"
+                  class="sketch-tile-img">
+                <span class="sketch-caption">My Emotions</span>
+              </button>
+
+              <button type="button" class="sketch-tile" data-sketch-index="4">
+                <img src="./assets/sketches/sketch-4-faces.webp" width="741" height="1100" loading="lazy"
+                  decoding="async"
+                  alt="Pencil sketch of three expressive faces, one crying, one screaming and one with eyes closed"
+                  class="sketch-tile-img">
+              </button>
+
+              <button type="button" class="sketch-tile" data-sketch-index="5">
+                <img src="./assets/sketches/sketch-3-charcoal.webp" width="678" height="894" loading="lazy"
+                  decoding="async"
+                  alt="Charcoal sketch of half of a face with dramatic dark shading"
+                  class="sketch-tile-img">
+              </button>
+            </div>
+          </article>
         </div>
       </div>
+
+      <dialog class="sketch-lightbox" id="sketch-lightbox" aria-label="Sketch preview">
+        <div class="lightbox-surface">
+          <div class="lightbox-topbar">
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+            <button type="button" class="lightbox-close-btn" id="lightbox-close-btn" aria-label="Close sketch preview">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <div class="lightbox-stage">
+            <button type="button" class="sketch-nav-btn lightbox-nav-btn" id="lightbox-prev-btn"
+              aria-label="Previous sketch">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <img src="./assets/sketches/sketch-6-butterfly.webp" width="720" height="920" alt=""
+              class="lightbox-img" id="lightbox-img">
+            <button type="button" class="sketch-nav-btn lightbox-nav-btn" id="lightbox-next-btn"
+              aria-label="Next sketch">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <!-- Education Section -->

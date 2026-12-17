@@ -4,6 +4,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F19">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        }
+      } catch (e) {}
+      var root = document.documentElement;
+      root.setAttribute('data-theme', theme);
+      root.style.colorScheme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', theme === 'light' ? '#F6F7FB' : '#0B0F19');
+      }
+    })();
+  </script>
   <title>Ritu Gahlawat | Software Developer &amp; ML Engineer</title>
 
   <!-- SEO & Social Meta Tags -->
@@ -12,7 +31,6 @@
   <meta name="keywords"
     content="Ritu Gahlawat, Portfolio, Computer Science, Software Developer, ML Engineer, Machine Learning, Web Development">
   <meta name="author" content="Ritu Gahlawat">
-  <meta name="theme-color" content="#0B0F19">
   <link rel="canonical" href="https://YOUR-SITE.netlify.app/">
 
   <!-- Open Graph -->
@@ -139,8 +157,32 @@
         <!-- Single source of truth resume asset -->
         <a href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="pill-resume-link"
           id="cta-view-resume">View Resume ↗</a>
-        <!-- Reserved slot for future theme toggle -->
-        <div class="pill-theme-slot" aria-hidden="true"></div>
+        <!-- Theme Toggle Button -->
+        <div class="pill-theme-slot">
+          <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-pressed="false"
+            aria-label="Light mode">
+            <svg class="theme-toggle-svg" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <mask id="theme-moon-mask">
+                <rect x="0" y="0" width="24" height="24" fill="#FFFFFF" />
+                <circle class="theme-moon-cutout" cx="19" cy="5" r="7" fill="#000000" />
+              </mask>
+              <circle class="theme-sun-core" cx="12" cy="12" r="5" fill="currentColor" stroke="none"
+                mask="url(#theme-moon-mask)" />
+              <g class="theme-sun-rays">
+                <line x1="12" y1="1.5" x2="12" y2="3.5" />
+                <line x1="12" y1="20.5" x2="12" y2="22.5" />
+                <line x1="4.58" y1="4.58" x2="6" y2="6" />
+                <line x1="18" y1="18" x2="19.42" y2="19.42" />
+                <line x1="1.5" y1="12" x2="3.5" y2="12" />
+                <line x1="20.5" y1="12" x2="22.5" y2="12" />
+                <line x1="4.58" y1="19.42" x2="6" y2="18" />
+                <line x1="18" y1="6" x2="19.42" y2="4.58" />
+              </g>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -641,27 +683,27 @@
               <svg class="project-svg" viewBox="0 0 400 225" preserveAspectRatio="none"
                 xmlns="http://www.w3.org/2000/svg"
                 aria-label="Abstract modern UI container layout with glowing checkmarks">
-                <rect width="100%" height="100%" fill="#0B0F19" />
-                <rect x="80" y="30" width="240" height="165" rx="8" fill="#131A2C" stroke="#7C3AED" stroke-opacity="0.3"
-                  stroke-width="1.5" />
-                <rect x="80" y="30" width="240" height="35" rx="8" fill="#1e293b" />
-                <rect x="95" y="42" width="90" height="10" rx="3" fill="#6B7280" />
-                <rect x="250" y="40" width="55" height="15" rx="7" fill="#7C3AED" />
+                <rect width="100%" height="100%" class="svg-canvas" />
+                <rect x="80" y="30" width="240" height="165" rx="8" class="svg-panel svg-stroke-accent"
+                  stroke-opacity="0.3" stroke-width="1.5" />
+                <rect x="80" y="30" width="240" height="35" rx="8" class="svg-chrome-bar" />
+                <rect x="95" y="42" width="90" height="10" rx="3" class="svg-muted-fill" />
+                <rect x="250" y="40" width="55" height="15" rx="7" class="svg-accent-fill" />
 
-                <rect x="95" y="85" width="210" height="24" rx="5" fill="#0B0F19" stroke="#7C3AED"
+                <rect x="95" y="85" width="210" height="24" rx="5" class="svg-canvas svg-stroke-accent"
                   stroke-opacity="0.2" />
-                <rect x="95" y="120" width="210" height="24" rx="5" fill="#7C3AED" fill-opacity="0.1"
-                  stroke="#7C3AED" />
-                <rect x="95" y="155" width="210" height="24" rx="5" fill="#0B0F19" stroke="#7C3AED"
+                <rect x="95" y="120" width="210" height="24" rx="5" class="svg-accent-fill svg-stroke-accent"
+                  fill-opacity="0.1" />
+                <rect x="95" y="155" width="210" height="24" rx="5" class="svg-canvas svg-stroke-accent"
                   stroke-opacity="0.2" />
 
-                <circle cx="110" cy="97" r="6" fill="none" stroke="#6B7280" stroke-width="1.5" />
-                <circle cx="110" cy="132" r="6" fill="#7C3AED" />
-                <circle cx="110" cy="167" r="6" fill="none" stroke="#6B7280" stroke-width="1.5" />
+                <circle cx="110" cy="97" r="6" fill="none" class="svg-muted-stroke" stroke-width="1.5" />
+                <circle cx="110" cy="132" r="6" class="svg-accent-fill" />
+                <circle cx="110" cy="167" r="6" fill="none" class="svg-muted-stroke" stroke-width="1.5" />
 
-                <path d="M 106,132 L 109,135 L 115,129" fill="none" stroke="#FFFFFF" stroke-width="2"
+                <path d="M 106,132 L 109,135 L 115,129" fill="none" class="svg-contrast-stroke" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" />
-                <rect x="95" y="70" width="160" height="7" rx="2.5" fill="#9CA3AF" />
+                <rect x="95" y="70" width="160" height="7" rx="2.5" class="svg-bar-fill" />
               </svg>
               <div class="project-image-overlay" aria-hidden="true"></div>
             </div>
@@ -690,24 +732,24 @@
                 xmlns="http://www.w3.org/2000/svg" aria-label="Abstract purple glowing data stream layout">
                 <defs>
                   <linearGradient id="twitter-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.8" />
-                    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.2" />
+                    <stop offset="0%" class="svg-stop-start" stop-opacity="0.8" />
+                    <stop offset="100%" class="svg-stop-end" stop-opacity="0.2" />
                   </linearGradient>
                 </defs>
-                <rect width="100%" height="100%" fill="#0B0F19" />
+                <rect width="100%" height="100%" class="svg-canvas" />
                 <path
                   d="M 0,37.5 L 400,37.5 M 0,75 L 400,75 M 0,112.5 L 400,112.5 M 0,150 L 400,150 M 0,187.5 L 400,187.5"
-                  stroke="#7C3AED" stroke-opacity="0.1" stroke-width="1" />
+                  class="svg-stroke-accent" stroke-opacity="0.1" stroke-width="1" />
                 <path
                   d="M 66.6,0 L 66.6,225 M 133.3,0 L 133.3,225 M 200,0 L 200,225 M 266.6,0 L 266.6,225 M 333.3,0 L 333.3,225"
-                  stroke="#7C3AED" stroke-opacity="0.1" stroke-width="1" />
+                  class="svg-stroke-accent" stroke-opacity="0.1" stroke-width="1" />
                 <path d="M 50,150 Q 150,50 250,180 T 350,100" fill="none" stroke="url(#twitter-glow)" stroke-width="3"
                   stroke-linecap="round" class="stream-path-1" />
-                <path d="M 20,80 Q 120,180 220,70 T 380,150" fill="none" stroke="#7C3AED" stroke-opacity="0.35"
-                  stroke-width="1.5" stroke-dasharray="5,5" class="stream-path-2" />
-                <circle cx="150" cy="95" r="6" fill="#A78BFA" class="pulse-node-1" />
-                <circle cx="250" cy="180" r="5" fill="#7C3AED" class="pulse-node-2" />
-                <circle cx="350" cy="100" r="7" fill="#8B5CF6" class="pulse-node-3" />
+                <path d="M 20,80 Q 120,180 220,70 T 380,150" fill="none" class="svg-stroke-accent stream-path-2"
+                  stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5,5" />
+                <circle cx="150" cy="95" r="6" class="svg-accent-light-fill pulse-node-1" />
+                <circle cx="250" cy="180" r="5" class="svg-accent-fill pulse-node-2" />
+                <circle cx="350" cy="100" r="7" class="svg-accent-soft-fill pulse-node-3" />
               </svg>
               <div class="project-image-overlay" aria-hidden="true"></div>
             </div>
@@ -735,27 +777,29 @@
               <svg class="project-svg" viewBox="0 0 400 225" preserveAspectRatio="none"
                 xmlns="http://www.w3.org/2000/svg"
                 aria-label="Glowing target scanning crosshairs and biometric vector lines">
-                <rect width="100%" height="100%" fill="#0B0F19" />
-                <rect x="120" y="42.5" width="160" height="140" rx="10" fill="none" stroke="#7C3AED"
+                <rect width="100%" height="100%" class="svg-canvas" />
+                <rect x="120" y="42.5" width="160" height="140" rx="10" fill="none" class="svg-stroke-accent"
                   stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="10, 5" />
 
-                <path d="M 135,42.5 L 120,42.5 L 120,57.5" fill="none" stroke="#A78BFA" stroke-width="3.5"
-                  stroke-linecap="round" />
-                <path d="M 265,42.5 L 280,42.5 L 280,57.5" fill="none" stroke="#A78BFA" stroke-width="3.5"
-                  stroke-linecap="round" />
-                <path d="M 120,167.5 L 120,182.5 L 135,182.5" fill="none" stroke="#A78BFA" stroke-width="3.5"
-                  stroke-linecap="round" />
-                <path d="M 280,167.5 L 280,182.5 L 265,182.5" fill="none" stroke="#A78BFA" stroke-width="3.5"
-                  stroke-linecap="round" />
+                <path d="M 135,42.5 L 120,42.5 L 120,57.5" fill="none" class="svg-stroke-accent-light"
+                  stroke-width="3.5" stroke-linecap="round" />
+                <path d="M 265,42.5 L 280,42.5 L 280,57.5" fill="none" class="svg-stroke-accent-light"
+                  stroke-width="3.5" stroke-linecap="round" />
+                <path d="M 120,167.5 L 120,182.5 L 135,182.5" fill="none" class="svg-stroke-accent-light"
+                  stroke-width="3.5" stroke-linecap="round" />
+                <path d="M 280,167.5 L 280,182.5 L 265,182.5" fill="none" class="svg-stroke-accent-light"
+                  stroke-width="3.5" stroke-linecap="round" />
 
-                <circle cx="200" cy="112.5" r="25" fill="none" stroke="#7C3AED" stroke-opacity="0.3" stroke-width="1" />
-                <line x1="200" y1="80" x2="200" y2="145" stroke="#7C3AED" stroke-opacity="0.3" stroke-width="1" />
-                <line x1="167.5" y1="112.5" x2="232.5" y2="112.5" stroke="#7C3AED" stroke-opacity="0.3"
+                <circle cx="200" cy="112.5" r="25" fill="none" class="svg-stroke-accent" stroke-opacity="0.3"
+                  stroke-width="1" />
+                <line x1="200" y1="80" x2="200" y2="145" class="svg-stroke-accent" stroke-opacity="0.3"
+                  stroke-width="1" />
+                <line x1="167.5" y1="112.5" x2="232.5" y2="112.5" class="svg-stroke-accent" stroke-opacity="0.3"
                   stroke-width="1" />
 
-                <line x1="120" y1="50" x2="280" y2="50" stroke="#A78BFA" stroke-width="2" class="scanline" />
-                <circle cx="160" cy="75" r="3.5" fill="#A78BFA" fill-opacity="0.8" />
-                <circle cx="240" cy="150" r="3.5" fill="#A78BFA" fill-opacity="0.8" />
+                <line x1="120" y1="50" x2="280" y2="50" class="svg-stroke-accent-light scanline" stroke-width="2" />
+                <circle cx="160" cy="75" r="3.5" class="svg-accent-light-fill" fill-opacity="0.8" />
+                <circle cx="240" cy="150" r="3.5" class="svg-accent-light-fill" fill-opacity="0.8" />
               </svg>
               <div class="project-image-overlay" aria-hidden="true"></div>
             </div>

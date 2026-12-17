@@ -2,8 +2,14 @@
    JavaScript Portfolio Logic & Background Interactive Canvas
    ========================================================================== */
 
+let initializersRun = false;
+
 function runInitializers() {
+  if (initializersRun) return;
+  initializersRun = true;
+
   const initializers = [
+    ['initThemeToggle', initThemeToggle],
     ['initNavbar', initNavbar],
     ['initHeroGreeting', initHeroGreeting],
     ['initScrollReveal', initScrollReveal],
@@ -27,6 +33,104 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', runInitializers);
 } else {
   runInitializers();
+}
+
+/* ==========================================================================
+   0. Dark / Light Theme Toggle with Lazy Web Audio Tick
+   ========================================================================== */
+function initThemeToggle() {
+  const toggleBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const THEME_STORAGE_KEY = 'portfolio-theme';
+  const THEME_COLORS = {
+    dark: '#0B0F19',
+    light: '#F6F7FB'
+  };
+
+  let audioCtx = null;
+  let switchTimer = null;
+
+  function getCurrentTheme() {
+    return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function syncThemeUI(theme) {
+    const isLight = theme === 'light';
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', THEME_COLORS[theme]);
+    }
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', String(isLight));
+      toggleBtn.setAttribute('aria-label', 'Light mode');
+    }
+  }
+
+  function playTick(nextTheme) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+        Promise.resolve(audioCtx.resume()).catch(() => {});
+      }
+
+      const now = audioCtx.currentTime || 0;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(nextTheme === 'light' ? 1500 : 900, now);
+
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.032);
+    } catch (err) {
+      // Fail silently if Web Audio API is unavailable or throws
+    }
+  }
+
+  syncThemeUI(getCurrentTheme());
+
+  if (!toggleBtn) return;
+
+  toggleBtn.addEventListener('click', () => {
+    const nextTheme = getCurrentTheme() === 'light' ? 'dark' : 'light';
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion) {
+      root.classList.add('theme-switching');
+      if (switchTimer) {
+        clearTimeout(switchTimer);
+      }
+      switchTimer = setTimeout(() => {
+        root.classList.remove('theme-switching');
+      }, 300);
+    } else {
+      root.classList.remove('theme-switching');
+    }
+
+    syncThemeUI(nextTheme);
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch (err) {
+      // Ignore storage errors if localStorage is blocked
+    }
+
+    playTick(nextTheme);
+  });
 }
 
 /* ==========================================================================

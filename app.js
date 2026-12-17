@@ -2,12 +2,29 @@
    JavaScript Portfolio Logic & Background Interactive Canvas
    ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
-  initNavbar();
-  initScrollAnimations();
-  initContactForm();
-  initBackToTop();
-});
+function runInitializers() {
+  const initializers = [
+    ['initNavbar', initNavbar],
+    ['initHeroGreeting', initHeroGreeting],
+    ['initScrollAnimations', initScrollAnimations],
+    ['initContactForm', initContactForm],
+    ['initBackToTop', initBackToTop]
+  ];
+
+  initializers.forEach(([name, fn]) => {
+    try {
+      fn();
+    } catch (err) {
+      console.error(`Error in ${name}:`, err);
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', runInitializers);
+} else {
+  runInitializers();
+}
 
 /* ==========================================================================
    1. Header Scroll & Mobile Hamburger Menu
@@ -62,7 +79,73 @@ function initNavbar() {
 }
 
 /* ==========================================================================
-   2. Navigation Active Link Indicator on Scroll (Intersection Observer)
+   2. Hero Greeting Rotation ("Hello" / "नमस्ते")
+   ========================================================================== */
+function initHeroGreeting() {
+  const greetingEl = document.getElementById('hero-greeting');
+  const wordEl = document.getElementById('hero-greeting-word');
+  if (!greetingEl || !wordEl) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (prefersReduced && prefersReduced.matches) {
+    wordEl.textContent = 'Hello';
+    wordEl.setAttribute('lang', 'en');
+    wordEl.classList.remove('greeting-devanagari');
+    return;
+  }
+
+  const greetings = [
+    { text: 'Hello', lang: 'en', devanagari: false },
+    { text: 'नमस्ते', lang: 'hi', devanagari: true }
+  ];
+
+  let index = 0;
+  let timerId = null;
+  let switchTimeoutId = null;
+
+  function swapGreeting() {
+    if (document.hidden) return;
+    index = (index + 1) % greetings.length;
+    const next = greetings[index];
+
+    wordEl.classList.add('is-switching');
+    switchTimeoutId = setTimeout(() => {
+      wordEl.textContent = next.text;
+      wordEl.setAttribute('lang', next.lang);
+      wordEl.classList.toggle('greeting-devanagari', next.devanagari);
+      wordEl.classList.remove('is-switching');
+    }, 200);
+  }
+
+  function startRotation() {
+    if (timerId !== null || document.hidden || (prefersReduced && prefersReduced.matches)) return;
+    timerId = setInterval(swapGreeting, 2400);
+  }
+
+  function stopRotation() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    if (switchTimeoutId !== null) {
+      clearTimeout(switchTimeoutId);
+      switchTimeoutId = null;
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopRotation();
+    } else {
+      startRotation();
+    }
+  });
+
+  startRotation();
+}
+
+/* ==========================================================================
+   3. Navigation Active Link Indicator on Scroll (Intersection Observer)
    ========================================================================== */
 function initScrollAnimations() {
   const sections = document.querySelectorAll('section');
@@ -114,7 +197,7 @@ function initContactForm() {
   const formStatus = document.getElementById('form-status');
   const submitBtn = document.getElementById('form-submit-btn');
 
-  if (!form) return;
+  if (!form || !formStatus || !submitBtn) return;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

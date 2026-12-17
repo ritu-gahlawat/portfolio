@@ -44,6 +44,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@700&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87&display=swap">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -106,9 +108,9 @@
   <!-- Fixed Background Layer -->
   <div class="site-bg" aria-hidden="true"></div>
 
-  <!-- Sticky Header & Navigation Bar (Brand logo removed to prevent duplication) -->
-  <header id="header">
-    <div class="container navbar">
+  <!-- Floating Pill Navigation -->
+  <header id="header" class="site-header">
+    <div class="nav-pill">
       <!-- Mobile Navigation Hamburger Menu -->
       <button class="hamburger" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu"
         aria-label="Toggle navigation menu">
@@ -118,8 +120,8 @@
       </button>
 
       <!-- Navigation Links -->
-      <nav id="nav-menu" class="nav-menu">
-        <ul style="display: contents; list-style: none;">
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary navigation">
+        <ul class="nav-list">
           <li><a href="#hero" class="nav-link active">Home</a></li>
           <li><a href="#about" class="nav-link">About Me</a></li>
           <li><a href="#education" class="nav-link">Education</a></li>
@@ -130,71 +132,55 @@
         </ul>
       </nav>
 
-      <div class="nav-actions">
+      <div class="pill-right">
+        <span class="pill-divider" aria-hidden="true"></span>
         <!-- Single source of truth resume asset -->
-        <a href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm"
+        <a href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="pill-resume-link"
           id="cta-view-resume">View Resume ↗</a>
+        <!-- Reserved slot for future theme toggle -->
+        <div class="pill-theme-slot" aria-hidden="true"></div>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero Section Redesign -->
+    <!-- Hero Section -->
     <section id="hero" class="hero">
-      <div class="container hero-grid">
-        <!-- Left Text Column -->
+      <h1 class="sr-only">Ritu Gahlawat, Software Developer and ML Engineer</h1>
+
+      <div class="container hero-stage">
+        <!-- Greeting Row (Top-Left) -->
+        <p class="hero-greeting" id="hero-greeting" aria-hidden="true">
+          <span class="greeting-word" id="hero-greeting-word" lang="en">Hello</span><span class="greeting-suffix">, I&apos;m</span>
+        </p>
+
+        <!-- Giant Decorative Name Behind Portrait -->
+        <div class="hero-display-name" aria-hidden="true">RITU</div>
+
+        <!-- Portrait Cutout -->
+        <div class="hero-cutout-wrap">
+          <div class="hero-cutout-glow" aria-hidden="true"></div>
+          <img src="./assets/profile-cutout.webp" width="810" height="1028" alt="Portrait of Ritu Gahlawat"
+            loading="eager" fetchpriority="high" class="hero-cutout-img">
+        </div>
+
+        <!-- Bottom-Left Text Block -->
         <div class="hero-text-col">
-          <!-- Opportunity Pulse Badge -->
-          <div class="opportunity-badge">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Open to Full-Time Roles</span>
-          </div>
-
-          <!-- Main Headline -->
-          <div class="hero-headings">
-            <h1 class="hero-title">
-              Hi, I&apos;m <span class="gradient-text">Ritu Gahlawat</span>
-            </h1>
-            <p class="hero-role">Software Developer &amp; ML Engineer</p>
-          </div>
-
-          <!-- Subtext -->
+          <p class="hero-kicker">Ritu Gahlawat</p>
+          <p class="hero-headline">Software Developer &amp; ML Engineer</p>
           <p class="hero-subtitle">
             Turning data and algorithms into working applications.
           </p>
-
-          <!-- Supporting Bio Paragraph -->
-          <p class="hero-bio">
-            I am a Computer Science student building applications with Python, C++, and core web technologies. My work
-            includes machine learning and computer vision projects, along with web development industrial training at
-            Chandigarh University.
-          </p>
-
-          <!-- Hero Action CTAs -->
-          <div class="hero-cta-group">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <div class="hero-resume-actions">
-              <a href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-glass">View Resume
-                ↗</a>
-              <a href="./assets/resume.pdf" download class="hero-download-link">Download PDF</a>
-            </div>
-            <a href="#connect" class="btn btn-outline">Connect With Me</a>
-          </div>
         </div>
 
-        <!-- Right Profile Image Column -->
-        <div class="hero-image-col">
-          <div class="hero-profile-container">
-            <div class="hero-profile-glow" aria-hidden="true"></div>
-            <div class="hero-profile-frame">
-              <picture>
-                <source srcset="./assets/profile.webp" type="image/webp">
-                <img src="./assets/passport_size.jpg" alt="Portrait of Ritu Gahlawat" width="600" height="800"
-                  loading="eager" fetchpriority="high" class="hero-profile-img">
-              </picture>
-            </div>
+        <!-- Bottom-Right Glass Status Card -->
+        <aside class="hero-status-card" aria-label="Current availability">
+          <p class="status-kicker">CURRENTLY</p>
+          <div class="status-availability">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to Full-Time Roles</span>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
 

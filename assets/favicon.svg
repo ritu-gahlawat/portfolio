@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="rg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="50%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#rg-grad)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+  <text x="32" y="34" text-anchor="middle" dominant-baseline="central"
+    font-family="Outfit, Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="800"
+    letter-spacing="-0.5" fill="#FFFFFF">RG</text>
+</svg>

@@ -29,10 +29,19 @@ function initNavbar() {
     }
   });
 
+  function closeMenu({ restoreFocus = false } = {}) {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.classList.remove('active');
+    navMenu.classList.remove('active');
+    if (restoreFocus) {
+      menuToggle.focus();
+    }
+  }
+
   // Mobile Menu Toggle
   menuToggle.addEventListener('click', () => {
     const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', !isExpanded);
+    menuToggle.setAttribute('aria-expanded', String(!isExpanded));
     menuToggle.classList.toggle('active');
     navMenu.classList.toggle('active');
   });
@@ -40,10 +49,15 @@ function initNavbar() {
   // Close Mobile Menu on link click
   navLinks.forEach(link => {
     link.addEventListener('click', () => {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.classList.remove('active');
-      navMenu.classList.remove('active');
+      closeMenu();
     });
+  });
+
+  // Close Mobile Menu on Escape and return focus to toggle
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+      closeMenu({ restoreFocus: true });
+    }
   });
 }
 

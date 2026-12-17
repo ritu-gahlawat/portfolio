@@ -2,9 +2,6 @@
    CSS Design System & Stylesheet - Ritu Gahlawat Portfolio
    ========================================================================== */
 
-/* Font Import */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
-
 /* Design Tokens (Variables) */
 :root {
   /* Color Palette */
@@ -21,7 +18,7 @@
 
   --text-primary: #F3F4F6;
   --text-secondary: #9CA3AF;
-  --text-muted: #6B7280;
+  --text-muted: #828B9B;
   --text-highlight: #FFFFFF;
 
   --border-color: rgba(124, 58, 237, 0.15);
@@ -51,6 +48,29 @@
 :focus-visible {
   outline: 2px solid var(--accent-light);
   outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.65rem 1.15rem;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-highlight);
+  border: 2px solid var(--accent-light);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0.75rem;
 }
 
 html {
@@ -637,6 +657,20 @@ header.scrolled .navbar {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
   .skills-marquee {
     -webkit-mask-image: none;
     mask-image: none;
@@ -660,8 +694,31 @@ header.scrolled .navbar {
   }
 
   .opportunity-badge,
-  .pulse-dot {
-    animation: none;
+  .pulse-dot,
+  .stream-path-1,
+  .stream-path-2,
+  .pulse-node-1,
+  .pulse-node-2,
+  .pulse-node-3,
+  .scanline {
+    animation: none !important;
+  }
+
+  .btn:hover,
+  .ribbon-socials a:hover,
+  .logo:hover,
+  .education-card:hover,
+  .arsenal-card:hover,
+  .publication-card:hover,
+  .project-card:hover,
+  .project-card:hover .project-svg,
+  .hero-profile-container:hover .hero-profile-img,
+  .experience-card:hover,
+  .leadership-card:hover,
+  .social-btn:hover,
+  .footer-social-link:hover,
+  #back-to-top-btn:hover {
+    transform: none !important;
   }
 }
 
@@ -1177,7 +1234,6 @@ section {
   border-color: var(--border-glass);
   background: rgba(255, 255, 255, 0.02);
   cursor: default;
-  opacity: 0.75;
 }
 
 .project-link-disabled:hover {

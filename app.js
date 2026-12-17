@@ -445,10 +445,70 @@ function initScrollAnimations() {
 /* ==========================================================================
    3. Glassmorphic Form Submission with Netlify Forms Integration
    ========================================================================== */
+function fallbackCopyText(text) {
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand ? document.execCommand('copy') : false;
+    document.body.removeChild(textarea);
+    return Boolean(ok);
+  } catch (err) {
+    return false;
+  }
+}
+
 function initContactForm() {
   const form = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
   const submitBtn = document.getElementById('form-submit-btn');
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyStatus = document.getElementById('copy-status');
+  const emailAddress = 'ritugahlawat02@gmail.com';
+  let copyResetTimer = null;
+
+  if (copyBtn) {
+    const defaultCopyLabel = copyBtn.textContent.trim() || 'Copy';
+    copyBtn.addEventListener('click', async () => {
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(emailAddress);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        copied = fallbackCopyText(emailAddress);
+      }
+
+      if (copied) {
+        copyBtn.textContent = 'Copied';
+        copyBtn.classList.add('is-copied');
+        if (copyStatus) {
+          copyStatus.textContent = 'Email address copied to clipboard.';
+        }
+        if (copyResetTimer) {
+          clearTimeout(copyResetTimer);
+        }
+        copyResetTimer = setTimeout(() => {
+          copyBtn.textContent = defaultCopyLabel;
+          copyBtn.classList.remove('is-copied');
+          if (copyStatus) {
+            copyStatus.textContent = '';
+          }
+        }, 2000);
+      } else if (copyStatus) {
+        copyStatus.textContent = 'Could not copy email address automatically. Use ritugahlawat02@gmail.com.';
+      }
+    });
+  }
 
   if (!form || !formStatus || !submitBtn) return;
 
@@ -463,11 +523,13 @@ function initContactForm() {
     // Get form inputs
     const nameEl = document.getElementById('form-name');
     const emailEl = document.getElementById('form-email');
+    const subjectEl = document.getElementById('form-subject');
     const messageEl = document.getElementById('form-message');
     const honeypotEl = document.getElementById('form-honeypot');
 
     const name = nameEl ? nameEl.value.trim() : '';
     const email = emailEl ? emailEl.value.trim() : '';
+    const subject = subjectEl && subjectEl.value.trim() ? subjectEl.value.trim() : 'Portfolio message';
     const message = messageEl ? messageEl.value.trim() : '';
     const honeypot = honeypotEl ? honeypotEl.value : '';
 
@@ -505,6 +567,7 @@ function initContactForm() {
         'form-name': 'contact',
         name,
         email,
+        subject,
         message,
         'bot-field': honeypot
       }).toString();

@@ -46,6 +46,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@700&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&text=some%20of%20my%20favourites&display=swap">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -268,82 +270,110 @@
             </dl>
           </article>
 
-          <!-- Card C: Some context (span 5) -->
-          <article class="bento-card bento-context">
-            <h3 class="bento-label">Some context</h3>
-            <p class="bento-context-text">Professionally, I like to keep things clear and composed. With people I know well, I&apos;m a lot more relaxed and myself. Outside code, I&apos;ve always been into athletics and sports, and these days I draw random doodles and sketches. It calms me down and keeps my creative side sharp.</p>
-          </article>
-
-          <!-- Card D: I sketch (span 7) -->
-          <article class="bento-card bento-sketch">
-            <div class="sketch-card-header">
-              <div>
-                <h3 class="bento-label">I sketch</h3>
-                <p class="sketch-subtitle">Random drawings that keep me calm and creative.</p>
-              </div>
-              <div class="sketch-controls">
-                <button type="button" class="sketch-nav-btn" id="sketch-prev-btn" aria-label="Previous sketches">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
+          <!-- Card C: Two sides of me (Flip Card, span 5) -->
+          <article class="bento-card bento-flip-card" id="bento-flip-card">
+            <div class="flip-card-header">
+              <h3 class="bento-label">Two sides of me</h3>
+              <div class="flip-switch-row">
+                <span class="switch-label switch-label-work is-active-label" id="switch-label-work"
+                  aria-hidden="true">At work</span>
+                <button type="button" class="flip-switch" id="flip-card-switch" role="switch" aria-checked="false"
+                  aria-label="Show the off the clock side">
+                  <span class="flip-knob" aria-hidden="true"></span>
                 </button>
-                <button type="button" class="sketch-nav-btn" id="sketch-next-btn" aria-label="Next sketches">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </button>
+                <span class="switch-label switch-label-off" id="switch-label-off" aria-hidden="true">Off the
+                  clock</span>
               </div>
             </div>
 
-            <div class="sketch-strip" id="sketch-strip" tabindex="0" role="region" aria-label="Sketches gallery">
-              <button type="button" class="sketch-tile" data-sketch-index="0">
-                <img src="./assets/sketches/sketch-6-butterfly.webp" width="720" height="920" loading="lazy"
-                  decoding="async"
-                  alt="Pen drawing of a butterfly with one wing made of flowering branches, with small doodles around it"
-                  class="sketch-tile-img">
+            <div class="sr-only" id="flip-status" aria-live="polite"></div>
+
+            <div class="flip-scene">
+              <div class="flip-card-inner" id="flip-card-inner">
+                <div class="flip-face flip-face-front" id="flip-face-front">
+                  <span class="flip-face-tag">At work</span>
+                  <p class="flip-face-text">Clear, composed and team-first. I communicate clearly and learn quickly.</p>
+                </div>
+                <div class="flip-face flip-face-back" id="flip-face-back">
+                  <span class="flip-face-tag">Off the clock</span>
+                  <p class="flip-face-text">More relaxed and a lot more myself. Athletics, sports and random doodles that keep me calm.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card D: I sketch Pinboard (span 7) -->
+          <article class="bento-card bento-sketch">
+            <div class="pinboard-header">
+              <h3 class="bento-label">I sketch</h3>
+              <p class="sketch-subtitle">Random drawings that keep me calm and creative.</p>
+            </div>
+
+            <div class="pinboard" id="pinboard">
+              <button type="button" class="pin-tile pin-tile-1" data-sketch-index="0">
+                <span class="pin-frame">
+                  <img src="./assets/sketches/sketch-6-butterfly.webp" width="720" height="920" loading="lazy"
+                    decoding="async"
+                    alt="Pen drawing of a butterfly with one wing made of flowering branches, with small doodles around it"
+                    class="pin-tile-img">
+                </span>
               </button>
 
-              <button type="button" class="sketch-tile" data-sketch-index="1"
+              <button type="button" class="pin-tile pin-tile-2" data-sketch-index="1"
                 data-caption="What I Know vs. What I Feel">
-                <img src="./assets/sketches/sketch-2-know-vs-feel.webp" width="680" height="1100" loading="lazy"
-                  decoding="async"
-                  alt="Ink and colour drawing of a hand holding a brain reaching toward a hand holding a heart, labelled What I know versus What I feel"
-                  class="sketch-tile-img">
-                <span class="sketch-caption">What I Know vs. What I Feel</span>
+                <span class="pin-frame">
+                  <img src="./assets/sketches/sketch-2-know-vs-feel.webp" width="680" height="1100" loading="lazy"
+                    decoding="async"
+                    alt="Ink and colour drawing of a hand holding a brain reaching toward a hand holding a heart, labelled What I know versus What I feel"
+                    class="pin-tile-img">
+                  <span class="pin-caption">What I Know vs. What I Feel</span>
+                </span>
               </button>
 
-              <button type="button" class="sketch-tile" data-sketch-index="2">
-                <img src="./assets/sketches/sketch-5-doodle-page.webp" width="715" height="845" loading="lazy"
-                  decoding="async"
-                  alt="Pen doodle page with a girl, a swing under a tree branch, flowers, a bear, a ghost and ducks"
-                  class="sketch-tile-img">
+              <button type="button" class="pin-tile pin-tile-3" data-sketch-index="2">
+                <span class="pin-frame">
+                  <img src="./assets/sketches/sketch-5-doodle-page.webp" width="715" height="845" loading="lazy"
+                    decoding="async"
+                    alt="Pen doodle page with a girl, a swing under a tree branch, flowers, a bear, a ghost and ducks"
+                    class="pin-tile-img">
+                </span>
               </button>
 
-              <button type="button" class="sketch-tile" data-sketch-index="3" data-caption="My Emotions">
-                <img src="./assets/sketches/sketch-1-my-emotions.webp" width="900" height="788" loading="lazy"
-                  decoding="async"
-                  alt="Pen drawing of a stick figure writing with a giant pencil on a book titled My Emotions, covered in different face expressions"
-                  class="sketch-tile-img">
-                <span class="sketch-caption">My Emotions</span>
+              <button type="button" class="pin-tile pin-tile-4" data-sketch-index="3" data-caption="My Emotions">
+                <span class="pin-frame">
+                  <img src="./assets/sketches/sketch-1-my-emotions.webp" width="900" height="788" loading="lazy"
+                    decoding="async"
+                    alt="Pen drawing of a stick figure writing with a giant pencil on a book titled My Emotions, covered in different face expressions"
+                    class="pin-tile-img">
+                  <span class="pin-caption">My Emotions</span>
+                </span>
               </button>
+            </div>
 
-              <button type="button" class="sketch-tile" data-sketch-index="4">
+            <template id="sketch-extra-data">
+              <div data-sketch-index="4">
                 <img src="./assets/sketches/sketch-4-faces.webp" width="741" height="1100" loading="lazy"
                   decoding="async"
-                  alt="Pencil sketch of three expressive faces, one crying, one screaming and one with eyes closed"
-                  class="sketch-tile-img">
-              </button>
-
-              <button type="button" class="sketch-tile" data-sketch-index="5">
+                  alt="Pencil sketch of three expressive faces, one crying, one screaming and one with eyes closed">
+              </div>
+              <div data-sketch-index="5">
                 <img src="./assets/sketches/sketch-3-charcoal.webp" width="678" height="894" loading="lazy"
-                  decoding="async"
-                  alt="Charcoal sketch of half of a face with dramatic dark shading"
-                  class="sketch-tile-img">
-              </button>
+                  decoding="async" alt="Charcoal sketch of half of a face with dramatic dark shading">
+              </div>
+            </template>
+
+            <div class="pinboard-footer">
+              <p class="pinboard-note">
+                <span>some of my favourites</span>
+                <svg class="pinboard-arrow" width="34" height="20" viewBox="0 0 34 20" fill="none"
+                  xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M2 15C10 5 21 4 30 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M26 4L31 9.5L24.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </p>
+              <button type="button" class="btn btn-outline btn-sm pinboard-view-all" id="sketch-view-all-btn">View
+                all</button>
             </div>
           </article>
         </div>

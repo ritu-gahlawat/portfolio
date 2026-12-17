@@ -7,6 +7,7 @@ function runInitializers() {
     ['initNavbar', initNavbar],
     ['initHeroGreeting', initHeroGreeting],
     ['initScrollReveal', initScrollReveal],
+    ['initFlipCard', initFlipCard],
     ['initSketchGallery', initSketchGallery],
     ['initScrollAnimations', initScrollAnimations],
     ['initContactForm', initContactForm],
@@ -240,12 +241,68 @@ function initScrollReveal() {
 }
 
 /* ==========================================================================
-   4. Sketch Gallery & Native <dialog> Lightbox
+   4. "Two Sides of Me" Flip Card
+   ========================================================================== */
+function initFlipCard() {
+  const card = document.getElementById('bento-flip-card');
+  const toggleBtn = document.getElementById('flip-card-switch');
+  const frontFace = document.getElementById('flip-face-front');
+  const backFace = document.getElementById('flip-face-back');
+  const statusEl = document.getElementById('flip-status');
+  const workLabel = document.getElementById('switch-label-work');
+  const offLabel = document.getElementById('switch-label-off');
+
+  if (!card || !toggleBtn || !frontFace || !backFace) return;
+
+  card.classList.add('is-enhanced');
+
+  function setFaceHidden(face, isHidden) {
+    if (isHidden) {
+      face.setAttribute('aria-hidden', 'true');
+      face.setAttribute('inert', '');
+      face.inert = true;
+    } else {
+      face.removeAttribute('aria-hidden');
+      face.removeAttribute('inert');
+      face.inert = false;
+    }
+  }
+
+  function applyState(isFlipped, announce) {
+    card.classList.toggle('is-flipped', isFlipped);
+    toggleBtn.setAttribute('aria-checked', String(isFlipped));
+    toggleBtn.setAttribute(
+      'aria-label',
+      isFlipped ? 'Show the at work side' : 'Show the off the clock side'
+    );
+
+    if (workLabel) workLabel.classList.toggle('is-active-label', !isFlipped);
+    if (offLabel) offLabel.classList.toggle('is-active-label', isFlipped);
+
+    setFaceHidden(frontFace, isFlipped);
+    setFaceHidden(backFace, !isFlipped);
+
+    if (announce && statusEl) {
+      const activeText = (isFlipped ? backFace : frontFace).textContent.replace(/\s+/g, ' ').trim();
+      statusEl.textContent = activeText;
+    }
+  }
+
+  applyState(false, false);
+
+  toggleBtn.addEventListener('click', () => {
+    const currentlyFlipped = toggleBtn.getAttribute('aria-checked') === 'true';
+    applyState(!currentlyFlipped, true);
+  });
+}
+
+/* ==========================================================================
+   5. Sketch Pinboard & Native <dialog> Lightbox
    ========================================================================== */
 function initSketchGallery() {
-  const strip = document.getElementById('sketch-strip');
-  const prevBtn = document.getElementById('sketch-prev-btn');
-  const nextBtn = document.getElementById('sketch-next-btn');
+  const pinboard = document.getElementById('pinboard');
+  const extraTemplate = document.getElementById('sketch-extra-data');
+  const viewAllBtn = document.getElementById('sketch-view-all-btn');
   const dialog = document.getElementById('sketch-lightbox');
   const lbImg = document.getElementById('lightbox-img');
   const lbCaption = document.getElementById('lightbox-caption');
@@ -253,65 +310,65 @@ function initSketchGallery() {
   const lbPrev = document.getElementById('lightbox-prev-btn');
   const lbNext = document.getElementById('lightbox-next-btn');
 
-  if (!strip) return;
+  if (!pinboard || !dialog || !lbImg || !lbCaption || !lbClose || typeof dialog.showModal !== 'function') {
+    return;
+  }
 
-  const tiles = Array.from(strip.querySelectorAll('.sketch-tile'));
-  if (!tiles.length) return;
+  const visibleTiles = Array.from(pinboard.querySelectorAll('.pin-tile[data-sketch-index]'));
+  const extraNodes = extraTemplate
+    ? Array.from(extraTemplate.content.cloneNode(true).querySelectorAll('[data-sketch-index]'))
+    : [];
 
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  const allItems = [...visibleTiles, ...extraNodes]
+    .map(el => {
+      const img = el.querySelector('img');
+      return {
+        index: Number(el.dataset.sketchIndex),
+        src: img ? img.getAttribute('src') || '' : '',
+        alt: img ? img.getAttribute('alt') || '' : '',
+        width: img ? img.getAttribute('width') : null,
+        height: img ? img.getAttribute('height') : null,
+        caption: el.dataset.caption || ''
+      };
+    })
+    .sort((a, b) => a.index - b.index);
+
+  if (!allItems.length) return;
+
   let activeIndex = 0;
   let lastTrigger = null;
 
-  function scrollStrip(direction) {
-    const step = Math.max(240, Math.round(strip.clientWidth * 0.7));
-    const behavior = prefersReduced && prefersReduced.matches ? 'auto' : 'smooth';
-    if (typeof strip.scrollBy === 'function') {
-      strip.scrollBy({ left: direction * step, behavior });
-    } else {
-      strip.scrollLeft += direction * step;
-    }
-  }
-
-  if (prevBtn) prevBtn.addEventListener('click', () => scrollStrip(-1));
-  if (nextBtn) nextBtn.addEventListener('click', () => scrollStrip(1));
-
-  strip.addEventListener('keydown', (e) => {
-    if (e.target !== strip) return;
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      scrollStrip(-1);
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      scrollStrip(1);
-    }
-  });
-
-  if (!dialog || !lbImg || !lbCaption || !lbClose || typeof dialog.showModal !== 'function') return;
-
   function renderLightbox(idx) {
-    activeIndex = (idx + tiles.length) % tiles.length;
-    const tile = tiles[activeIndex];
-    const img = tile.querySelector('img');
-    if (!img) return;
+    activeIndex = (idx + allItems.length) % allItems.length;
+    const item = allItems[activeIndex];
 
-    lbImg.src = img.getAttribute('src') || '';
-    lbImg.alt = img.getAttribute('alt') || '';
-    if (img.hasAttribute('width')) lbImg.setAttribute('width', img.getAttribute('width'));
-    if (img.hasAttribute('height')) lbImg.setAttribute('height', img.getAttribute('height'));
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    if (item.width) lbImg.setAttribute('width', item.width);
+    if (item.height) lbImg.setAttribute('height', item.height);
 
-    const caption = tile.dataset.caption || '';
-    lbCaption.textContent = caption;
-    lbCaption.hidden = !caption;
+    lbCaption.textContent = item.caption;
+    lbCaption.hidden = !item.caption;
   }
 
-  tiles.forEach((tile, idx) => {
+  function openLightbox(idx, triggerEl) {
+    lastTrigger = triggerEl || null;
+    renderLightbox(idx);
+    if (!dialog.open) dialog.showModal();
+    lbClose.focus();
+  }
+
+  visibleTiles.forEach(tile => {
     tile.addEventListener('click', () => {
-      lastTrigger = tile;
-      renderLightbox(idx);
-      if (!dialog.open) dialog.showModal();
-      lbClose.focus();
+      openLightbox(Number(tile.dataset.sketchIndex) || 0, tile);
     });
   });
+
+  if (viewAllBtn) {
+    viewAllBtn.addEventListener('click', () => {
+      openLightbox(0, viewAllBtn);
+    });
+  }
 
   if (lbPrev) lbPrev.addEventListener('click', () => renderLightbox(activeIndex - 1));
   if (lbNext) lbNext.addEventListener('click', () => renderLightbox(activeIndex + 1));
@@ -341,7 +398,7 @@ function initSketchGallery() {
 }
 
 /* ==========================================================================
-   5. Navigation Active Link Indicator on Scroll (Intersection Observer)
+   6. Navigation Active Link Indicator on Scroll (Intersection Observer)
    ========================================================================== */
 function initScrollAnimations() {
   const sections = document.querySelectorAll('section');

@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Meta Tags for SEO -->
+  <meta name="description"
+    content="Professional portfolio of Ritu Gahlawat, Computer Science student and systems engineer. View projects, skills, leadership, and experience in web development and data science.">
+  <meta name="keywords"
+    content="Ritu Gahlawat, Portfolio, Computer Science, Systems Engineer, Software Developer, Machine Learning, Web Development">
+  <meta name="author" content="Ritu Gahlawat">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Ribbon Injection - Socials only -->
+  <div class="top-ribbon" id="top-ribbon">
+    <div class="container ribbon-content">
+      <div class="ribbon-socials">
+        <a href="https://github.com/ritu-gahlawat" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+            </path>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/ritu-gahlawat-75672b289/" target="_blank" rel="noopener noreferrer"
+          aria-label="LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <a href="mailto:ritugahlawat02@gmail.com" aria-label="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Background Layer -->
+  <div class="site-bg" aria-hidden="true"></div>
+
+  <!-- Sticky Header & Navigation Bar (Brand logo removed to prevent duplication) -->
+  <header id="header">
+    <div class="container navbar">
+      <!-- Mobile Navigation Hamburger Menu -->
+      <button class="hamburger" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu"
+        aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav id="nav-menu" class="nav-menu">
+        <ul style="display: contents; list-style: none;">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About Me</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#leadership" class="nav-link">Leadership</a></li>
+          <li><a href="#connect" class="nav-link">Connect</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Single source of truth resume asset -->
+        <a href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm" id="cta-view-resume">View Resume ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section Redesign -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <!-- Left Text Column -->
+        <div class="hero-text-col">
+          <!-- Opportunity Pulse Badge -->
+          <div class="opportunity-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to Full-Time Roles &middot; Class of 2027</span>
+          </div>
+
+          <!-- Main Headline -->
+          <div class="hero-headings">
+            <h1 class="hero-title">
+              Hi, I&apos;m <span class="gradient-text">Ritu Gahlawat</span>
+            </h1>
+            <p class="hero-role">Software Developer &amp; ML Engineer</p>
+          </div>
+
+          <!-- Subtext -->
+          <p class="hero-subtitle">
+            Turning data and algorithms into working applications.
+          </p>
+
+          <!-- Supporting Bio Paragraph -->
+          <p class="hero-bio">
+            I am a Computer Science student building applications with Python, C++, and core web technologies. My work includes machine learning and computer vision projects, along with web development industrial training at Chandigarh University.
+          </p>
+
+          <!-- Hero Action CTAs -->
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <div class="hero-resume-actions">
+              <a href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-glass">View Resume ↗</a>
+              <a href="./assets/resume.pdf" download class="hero-download-link">Download PDF</a>
+            </div>
+            <a href="#connect" class="btn btn-outline">Connect With Me</a>
+          </div>
+        </div>
+
+        <!-- Right Profile Image Column -->
+        <div class="hero-image-col">
+          <div class="hero-profile-container">
+            <div class="hero-profile-glow" aria-hidden="true"></div>
+            <div class="hero-profile-frame">
+              <picture>
+                <source srcset="./assets/profile.webp" type="image/webp">
+                <img src="./assets/passport_size.jpg" alt="Portrait of Ritu Gahlawat" width="600" height="800"
+                  loading="eager" fetchpriority="high" class="hero-profile-img">
+              </picture>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Marquee Strip -->
+    <div class="skills-marquee" role="region" aria-label="Technologies I work with">
+      <div class="skills-marquee-track">
+        <ul class="skills-marquee-list">
+          <li class="marquee-chip">Python</li>
+          <li class="marquee-chip">C++</li>
+          <li class="marquee-chip">SQL</li>
+          <li class="marquee-chip">MySQL</li>
+          <li class="marquee-chip">Machine Learning</li>
+          <li class="marquee-chip">Generative AI</li>
+          <li class="marquee-chip">NLP</li>
+          <li class="marquee-chip">OpenCV</li>
+          <li class="marquee-chip">TensorFlow</li>
+          <li class="marquee-chip">Pandas</li>
+          <li class="marquee-chip">NumPy</li>
+          <li class="marquee-chip">HTML5</li>
+          <li class="marquee-chip">CSS3</li>
+          <li class="marquee-chip">Git</li>
+          <li class="marquee-chip">GitHub</li>
+        </ul>
+        <ul class="skills-marquee-list skills-marquee-duplicate" aria-hidden="true">
+          <li class="marquee-chip">Python</li>
+          <li class="marquee-chip">C++</li>
+          <li class="marquee-chip">SQL</li>
+          <li class="marquee-chip">MySQL</li>
+          <li class="marquee-chip">Machine Learning</li>
+          <li class="marquee-chip">Generative AI</li>
+          <li class="marquee-chip">NLP</li>
+          <li class="marquee-chip">OpenCV</li>
+          <li class="marquee-chip">TensorFlow</li>
+          <li class="marquee-chip">Pandas</li>
+          <li class="marquee-chip">NumPy</li>
+          <li class="marquee-chip">HTML5</li>
+          <li class="marquee-chip">CSS3</li>
+          <li class="marquee-chip">Git</li>
+          <li class="marquee-chip">GitHub</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- About Me Section -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bio">
+            <p>
+              I am a Computer Science student at Chandigarh University, graduating in 2027. I build practical software applications and data-driven tools using Python, C++, and SQL, with a focus on clean implementation and problem solving.
+            </p>
+            <p>
+              My experience includes building an AI hallucination detection platform during a team hackathon, developing a customer support ticket tracker with an SLA dashboard, and co-authoring a research paper presented at ICICC. I also completed web development industrial training at Chandigarh University and am seeking full-time Software Developer and ML Engineer roles.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Education</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <div class="education-timeline">
+          <div class="education-card">
+            <div class="education-header">
+              <div>
+                <h3 class="education-degree">Bachelor of Engineering in Computer Science</h3>
+                <p class="education-institution">Chandigarh University, Mohali, Punjab</p>
+              </div>
+              <div class="education-meta">
+                <span class="education-duration">Aug 2023 &ndash; Jun 2027</span>
+                <span class="education-cgpa">CGPA: 7.83 / 10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Arsenal Section -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Toolkit</span>
+          <h2 class="section-title">Technical Arsenal</h2>
+          <p class="section-description">
+            Core languages, machine learning libraries, databases, and developer tools I use regularly.
+          </p>
+        </div>
+
+        <!-- 4 Categorized Toolkit Cards Grid (2x2) -->
+        <div class="tech-arsenal-grid">
+
+          <!-- Category 01: Programming -->
+          <div class="arsenal-card">
+            <div class="arsenal-card-header">
+              <span class="arsenal-num">01</span>
+              <div class="arsenal-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="arsenal-title">Programming</h3>
+            <p class="arsenal-desc">Core languages for problem solving, application logic, and database queries.</p>
+            <div class="arsenal-tags">
+              <span class="tech-chip">Python</span>
+              <span class="tech-chip">C++</span>
+              <span class="tech-chip">SQL</span>
+            </div>
+          </div>
+
+          <!-- Category 02: Data & AI/ML -->
+          <div class="arsenal-card">
+            <div class="arsenal-card-header">
+              <span class="arsenal-num">02</span>
+              <div class="arsenal-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2.5" />
+                  <circle cx="5" cy="12" r="2.5" />
+                  <circle cx="19" cy="12" r="2.5" />
+                  <circle cx="12" cy="19" r="2.5" />
+                  <line x1="12" y1="7.5" x2="5" y2="12" />
+                  <line x1="12" y1="7.5" x2="19" y2="12" />
+                  <line x1="5" y1="12" x2="12" y2="16.5" />
+                  <line x1="19" y1="12" x2="12" y2="16.5" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="arsenal-title">Data &amp; AI/ML</h3>
+            <p class="arsenal-desc">Libraries and concepts for data analysis, visualization, and machine learning models.</p>
+            <div class="arsenal-tags">
+              <span class="tech-chip">Machine Learning</span>
+              <span class="tech-chip">Deep Learning</span>
+              <span class="tech-chip">NLP</span>
+              <span class="tech-chip">LLM Concepts</span>
+              <span class="tech-chip">Power BI</span>
+              <span class="tech-chip">Excel</span>
+              <span class="tech-chip">Pandas</span>
+              <span class="tech-chip">NumPy</span>
+              <span class="tech-chip">Matplotlib</span>
+            </div>
+          </div>
+
+          <!-- Category 03: Web & Databases -->
+          <div class="arsenal-card">
+            <div class="arsenal-card-header">
+              <span class="arsenal-num">03</span>
+              <div class="arsenal-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="arsenal-title">Web &amp; Databases</h3>
+            <p class="arsenal-desc">Foundations for building structured web pages and relational databases.</p>
+            <div class="arsenal-tags">
+              <span class="tech-chip">HTML</span>
+              <span class="tech-chip">CSS</span>
+              <span class="tech-chip">MySQL</span>
+              <span class="tech-chip">DBMS</span>
+            </div>
+          </div>
+
+          <!-- Category 04: Tools -->
+          <div class="arsenal-card">
+            <div class="arsenal-card-header">
+              <span class="arsenal-num">04</span>
+              <div class="arsenal-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                  <line x1="6" y1="6" x2="6.01" y2="6" />
+                  <line x1="6" y1="18" x2="6.01" y2="18" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="arsenal-title">Tools</h3>
+            <p class="arsenal-desc">Version control, operating systems, notebooks, and code editors used daily.</p>
+            <div class="arsenal-tags">
+              <span class="tech-chip">Git &amp; GitHub</span>
+              <span class="tech-chip">Linux</span>
+              <span class="tech-chip">Jupyter Notebook</span>
+              <span class="tech-chip">Google Colab</span>
+              <span class="tech-chip">VS Code</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Projects</span>
+          <h2 class="section-title">Projects</h2>
+        </div>
+
+        <!-- Research Publication Card -->
+        <!-- TODO: add the correct conference year here -->
+        <!-- TODO: paste paper URL here and add a "Read Paper" button -->
+        <article class="publication-card">
+          <div class="publication-meta">
+            <span class="publication-label">Research Publication</span>
+            <span class="publication-venue">ICICC</span>
+            <span class="publication-role">Co-author &amp; Presenter</span>
+          </div>
+          <h3 class="publication-title">A Hybrid Deep Learning Framework for IoT Network Intrusion Detection</h3>
+          <p class="publication-desc">
+            Co-authored and presented a hybrid deep learning framework for IoT network intrusion detection using supervised learning for anomaly detection, improving security optimization by 20%. Used Pandas and NumPy for preprocessing and Matplotlib to visualize results.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Deep Learning</span>
+            <span class="project-tag">IoT Security</span>
+            <span class="project-tag">Pandas</span>
+            <span class="project-tag">NumPy</span>
+            <span class="project-tag">Matplotlib</span>
+          </div>
+        </article>
+
+        <div class="projects-grid">
+          <!-- Card 1: AI Hallucination Detection Platform -->
+          <!-- TODO: paste real GitHub repo URL here and restore the Source Code link -->
+          <article class="project-card">
+            <div class="project-image-wrapper">
+              <svg class="project-svg" viewBox="0 0 400 225" preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Abstract modern UI container layout with glowing checkmarks">
+                <rect width="100%" height="100%" fill="#0B0F19" />
+                <rect x="80" y="30" width="240" height="165" rx="8" fill="#131A2C" stroke="#7C3AED" stroke-opacity="0.3"
+                  stroke-width="1.5" />
+                <rect x="80" y="30" width="240" height="35" rx="8" fill="#1e293b" />
+                <rect x="95" y="42" width="90" height="10" rx="3" fill="#6B7280" />
+                <rect x="250" y="40" width="55" height="15" rx="7" fill="#7C3AED" />
+
+                <rect x="95" y="85" width="210" height="24" rx="5" fill="#0B0F19" stroke="#7C3AED"
+                  stroke-opacity="0.2" />
+                <rect x="95" y="120" width="210" height="24" rx="5" fill="#7C3AED" fill-opacity="0.1"
+                  stroke="#7C3AED" />
+                <rect x="95" y="155" width="210" height="24" rx="5" fill="#0B0F19" stroke="#7C3AED"
+                  stroke-opacity="0.2" />
+
+                <circle cx="110" cy="97" r="6" fill="none" stroke="#6B7280" stroke-width="1.5" />
+                <circle cx="110" cy="132" r="6" fill="#7C3AED" />
+                <circle cx="110" cy="167" r="6" fill="none" stroke="#6B7280" stroke-width="1.5" />
+
+                <path d="M 106,132 L 109,135 L 115,129" fill="none" stroke="#FFFFFF" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="95" y="70" width="160" height="7" rx="2.5" fill="#9CA3AF" />
+              </svg>
+              <div class="project-image-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-info">
+              <span class="project-date">Team Hackathon Project &middot; Mar 2026</span>
+              <div class="project-tags">
+                <span class="project-tag">LLM Verification</span>
+                <span class="project-tag">Wikipedia</span>
+                <span class="project-tag">Wikidata</span>
+                <span class="project-tag">CrossRef</span>
+              </div>
+              <h3 class="project-title">AI Hallucination Detection Platform</h3>
+              <p class="project-desc">
+                Built the source-handling and cross-verification module to check claims in LLM-generated text against 5+ trusted sources including Wikipedia, Wikidata, and CrossRef. Tested and validated the verification logic and contributed to a frontend dashboard showing trust scores and claim annotations.
+              </p>
+              <div class="project-links">
+                <span class="btn btn-outline btn-sm project-link-btn project-link-disabled" aria-disabled="true">Repository coming soon</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Customer Support Ticket Tracker & SLA Dashboard -->
+          <!-- TODO: paste real GitHub repo URL here and restore the Source Code link -->
+          <article class="project-card">
+            <div class="project-image-wrapper">
+              <svg class="project-svg" viewBox="0 0 400 225" preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg" aria-label="Abstract purple glowing data stream layout">
+                <defs>
+                  <linearGradient id="twitter-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.8" />
+                    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.2" />
+                  </linearGradient>
+                </defs>
+                <rect width="100%" height="100%" fill="#0B0F19" />
+                <path
+                  d="M 0,37.5 L 400,37.5 M 0,75 L 400,75 M 0,112.5 L 400,112.5 M 0,150 L 400,150 M 0,187.5 L 400,187.5"
+                  stroke="#7C3AED" stroke-opacity="0.1" stroke-width="1" />
+                <path
+                  d="M 66.6,0 L 66.6,225 M 133.3,0 L 133.3,225 M 200,0 L 200,225 M 266.6,0 L 266.6,225 M 333.3,0 L 333.3,225"
+                  stroke="#7C3AED" stroke-opacity="0.1" stroke-width="1" />
+                <path d="M 50,150 Q 150,50 250,180 T 350,100" fill="none" stroke="url(#twitter-glow)" stroke-width="3"
+                  stroke-linecap="round" class="stream-path-1" />
+                <path d="M 20,80 Q 120,180 220,70 T 380,150" fill="none" stroke="#7C3AED" stroke-opacity="0.35"
+                  stroke-width="1.5" stroke-dasharray="5,5" class="stream-path-2" />
+                <circle cx="150" cy="95" r="6" fill="#A78BFA" class="pulse-node-1" />
+                <circle cx="250" cy="180" r="5" fill="#7C3AED" class="pulse-node-2" />
+                <circle cx="350" cy="100" r="7" fill="#8B5CF6" class="pulse-node-3" />
+              </svg>
+              <div class="project-image-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-info">
+              <span class="project-date">Jan 2026</span>
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">MySQL</span>
+                <span class="project-tag">SQL</span>
+                <span class="project-tag">Streamlit</span>
+              </div>
+              <h3 class="project-title">Customer Support Ticket Tracker &amp; SLA Dashboard</h3>
+              <p class="project-desc">
+                Built a workflow tool to log, route, and track customer issues end-to-end, replacing manual ticket handling with a rules-based system. SQL queries monitor ticket status, resolution time, and SLA breaches, cutting mock backlog by 25%.
+              </p>
+              <div class="project-links">
+                <span class="btn btn-outline btn-sm project-link-btn project-link-disabled" aria-disabled="true">Repository coming soon</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Face Recognition Attendance System -->
+          <!-- TODO: paste real GitHub repo URL here and restore the Source Code link -->
+          <article class="project-card">
+            <div class="project-image-wrapper">
+              <svg class="project-svg" viewBox="0 0 400 225" preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Glowing target scanning crosshairs and biometric vector lines">
+                <rect width="100%" height="100%" fill="#0B0F19" />
+                <rect x="120" y="42.5" width="160" height="140" rx="10" fill="none" stroke="#7C3AED"
+                  stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="10, 5" />
+
+                <path d="M 135,42.5 L 120,42.5 L 120,57.5" fill="none" stroke="#A78BFA" stroke-width="3.5"
+                  stroke-linecap="round" />
+                <path d="M 265,42.5 L 280,42.5 L 280,57.5" fill="none" stroke="#A78BFA" stroke-width="3.5"
+                  stroke-linecap="round" />
+                <path d="M 120,167.5 L 120,182.5 L 135,182.5" fill="none" stroke="#A78BFA" stroke-width="3.5"
+                  stroke-linecap="round" />
+                <path d="M 280,167.5 L 280,182.5 L 265,182.5" fill="none" stroke="#A78BFA" stroke-width="3.5"
+                  stroke-linecap="round" />
+
+                <circle cx="200" cy="112.5" r="25" fill="none" stroke="#7C3AED" stroke-opacity="0.3" stroke-width="1" />
+                <line x1="200" y1="80" x2="200" y2="145" stroke="#7C3AED" stroke-opacity="0.3" stroke-width="1" />
+                <line x1="167.5" y1="112.5" x2="232.5" y2="112.5" stroke="#7C3AED" stroke-opacity="0.3"
+                  stroke-width="1" />
+
+                <line x1="120" y1="50" x2="280" y2="50" stroke="#A78BFA" stroke-width="2" class="scanline" />
+                <circle cx="160" cy="75" r="3.5" fill="#A78BFA" fill-opacity="0.8" />
+                <circle cx="240" cy="150" r="3.5" fill="#A78BFA" fill-opacity="0.8" />
+              </svg>
+              <div class="project-image-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-info">
+              <span class="project-date">Dec 2023</span>
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">OpenCV</span>
+              </div>
+              <h3 class="project-title">Face Recognition Attendance System</h3>
+              <p class="project-desc">
+                Automates classroom attendance using facial recognition built with Python and OpenCV.
+              </p>
+              <div class="project-links">
+                <span class="btn btn-outline btn-sm project-link-btn project-link-disabled" aria-disabled="true">Repository coming soon</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Industry Experience Module -->
+        <div class="experience-container">
+          <h3 class="experience-title-main">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            Industry Experience
+          </h3>
+          <div class="experience-card">
+            <div class="experience-header">
+              <div class="experience-headings">
+                <h3>In-house Web Development Intern</h3>
+                <span class="experience-org">Chandigarh University</span>
+              </div>
+              <span class="experience-time">June 2025 &ndash; July 2025</span>
+            </div>
+            <div class="experience-details">
+              <p>Built and debugged responsive web modules (HTML, CSS, PHP) as part of university industrial training, collaborating with a team to identify and resolve issues quickly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Activities Section -->
+    <section id="leadership">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Leadership</span>
+          <h2 class="section-title">Leadership &amp; Activities</h2>
+        </div>
+
+        <div class="leadership-list">
+          <div class="leadership-card">
+            <h3 class="leadership-title">Discipline Lead &amp; Core Team Member</h3>
+            <p class="leadership-desc">Coordinated Engineering Community Event Management workflows. Designed task
+              queues, organized participant schedules, and handled logistics during high-pressure events.</p>
+          </div>
+          <div class="leadership-card">
+            <h3 class="leadership-title">Active NSS Volunteer</h3>
+            <p class="leadership-desc">Contributed to social campaigns, community service events, and collaborative
+              team dynamics, optimizing engagement and resources across different cohorts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect Section -->
+    <section id="connect">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Connect</span>
+          <h2 class="section-title">Let&apos;s connect</h2>
+          <p class="section-description">
+            Send a direct message through the form below or reach out directly via email and social channels.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Details -->
+          <div class="contact-info">
+            <div>
+              <h3 class="contact-title">Contact Information</h3>
+              <p class="contact-text">
+                Feel free to email me directly, or connect with me via LinkedIn and GitHub profiles. I look forward to
+                connecting with you.
+              </p>
+            </div>
+
+            <div class="contact-methods">
+              <!-- Email -->
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="contact-item-details">
+                  <h4>Email</h4>
+                  <a href="mailto:ritugahlawat02@gmail.com" class="email-link">ritugahlawat02@gmail.com</a>
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="contact-item-details">
+                  <h4>Location</h4>
+                  <p>Mohali, Punjab, India</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-links">
+              <a href="https://github.com/ritu-gahlawat" class="social-btn" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub Profile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                  </path>
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/ritu-gahlawat-75672b289/" class="social-btn" target="_blank"
+                rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Glassmorphic Input Form -->
+          <div class="contact-form-container">
+            <form id="contact-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="contact-form" novalidate>
+              <input type="hidden" name="form-name" value="contact">
+              <!-- Anti-spam Honeypot field -->
+              <input type="text" id="form-honeypot" name="bot-field" style="display:none;" tabindex="-1" autocomplete="off">
+
+              <div class="form-group">
+                <label for="form-name" class="form-label">Full Name</label>
+                <input type="text" id="form-name" name="name" class="form-control" placeholder="Jane Doe" required
+                  autocomplete="name">
+              </div>
+
+              <div class="form-group">
+                <label for="form-email" class="form-label">Email Address</label>
+                <input type="email" id="form-email" name="email" class="form-control" placeholder="jane@example.com" required
+                  autocomplete="email">
+              </div>
+
+              <div class="form-group">
+                <label for="form-message" class="form-label">Your Message</label>
+                <textarea id="form-message" name="message" class="form-control" placeholder="Tell me about your opportunity, project idea, or inquiry..."
+                  required autocomplete="off"></textarea>
+              </div>
+
+              <div id="form-status" class="form-status" aria-live="polite"></div>
+
+              <button type="submit" class="btn btn-primary" id="form-submit-btn">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-name">Ritu Gahlawat</p>
+          <p class="footer-role">Software Developer &amp; ML Engineer</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#hero" class="footer-nav-link">Home</a>
+          <a href="#about" class="footer-nav-link">About</a>
+          <a href="#education" class="footer-nav-link">Education</a>
+          <a href="#skills" class="footer-nav-link">Skills</a>
+          <a href="#projects" class="footer-nav-link">Projects</a>
+          <a href="#leadership" class="footer-nav-link">Leadership</a>
+          <a href="#connect" class="footer-nav-link">Connect</a>
+        </nav>
+
+        <div class="footer-socials">
+          <a href="https://github.com/ritu-gahlawat" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+            aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+              </path>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/ritu-gahlawat-75672b289/" class="footer-social-link" target="_blank"
+            rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a href="mailto:ritugahlawat02@gmail.com" class="footer-social-link" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Ritu Gahlawat. All rights reserved.</p>
+        <button id="back-to-top-btn" class="btn btn-outline btn-sm" aria-label="Back to top of page">Back to top</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core Javascript File -->
+  <script src="app.js"></script>
+</body>
+
+</html>

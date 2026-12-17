@@ -1,0 +1,224 @@
+/* ==========================================================================
+   JavaScript Portfolio Logic & Background Interactive Canvas
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNavbar();
+  initScrollAnimations();
+  initContactForm();
+  initBackToTop();
+});
+
+/* ==========================================================================
+   1. Header Scroll & Mobile Hamburger Menu
+   ========================================================================== */
+function initNavbar() {
+  const header = document.getElementById('header');
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  if (!header || !menuToggle || !navMenu) return;
+
+  // Add scrolled class to header for backdrop-filter transition
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  // Mobile Menu Toggle
+  menuToggle.addEventListener('click', () => {
+    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', !isExpanded);
+    menuToggle.classList.toggle('active');
+    navMenu.classList.toggle('active');
+  });
+
+  // Close Mobile Menu on link click
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.classList.remove('active');
+      navMenu.classList.remove('active');
+    });
+  });
+}
+
+/* ==========================================================================
+   2. Navigation Active Link Indicator on Scroll (Intersection Observer)
+   ========================================================================== */
+function initScrollAnimations() {
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  if (!sections.length || !navLinks.length) return;
+
+  function setActiveLink(id) {
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${id}`) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  const observerOptions = {
+    root: null,
+    rootMargin: '-25% 0px -60% 0px',
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        if (id) setActiveLink(id);
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(section => {
+    observer.observe(section);
+  });
+
+  // Ensure Home stays active when scrolled to the very top
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < 80) {
+      setActiveLink('hero');
+    }
+  });
+}
+
+/* ==========================================================================
+   3. Glassmorphic Form Submission with Netlify Forms Integration
+   ========================================================================== */
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  const submitBtn = document.getElementById('form-submit-btn');
+
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    // Reset alert box
+    formStatus.textContent = '';
+    formStatus.style.display = 'none';
+    formStatus.className = 'form-status';
+    
+    // Get form inputs
+    const nameEl = document.getElementById('form-name');
+    const emailEl = document.getElementById('form-email');
+    const messageEl = document.getElementById('form-message');
+    const honeypotEl = document.getElementById('form-honeypot');
+
+    const name = nameEl ? nameEl.value.trim() : '';
+    const email = emailEl ? emailEl.value.trim() : '';
+    const message = messageEl ? messageEl.value.trim() : '';
+    const honeypot = honeypotEl ? honeypotEl.value : '';
+
+    // Anti-spam honeypot check
+    if (honeypot && honeypot.trim() !== '') {
+      showStatus('Thank you! Your message has been sent successfully.', 'success');
+      form.reset();
+      return;
+    }
+
+    // Frontend validation
+    if (!name || !email || !message) {
+      showStatus('Please fill in all required fields.', 'error');
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      showStatus('Please enter a valid email address.', 'error');
+      return;
+    }
+
+    if (message.length < 5) {
+      showStatus('Please enter a message with at least 5 characters.', 'error');
+      return;
+    }
+
+    // Interactive button loading state
+    const originalText = submitBtn.textContent.trim() || 'Send Message';
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.7';
+
+    try {
+      const encodedBody = new URLSearchParams({
+        'form-name': 'contact',
+        name,
+        email,
+        message,
+        'bot-field': honeypot
+      }).toString();
+
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: encodedBody
+      });
+
+      if (response.ok) {
+        showStatus('Thank you! Your message has been sent successfully.', 'success');
+        form.reset();
+      } else {
+        throw new Error(`Form submission failed with status ${response.status}`);
+      }
+    } catch (err) {
+      console.error('Contact submit error:', err);
+      showErrorWithMailto();
+    } finally {
+      submitBtn.textContent = originalText || 'Send Message';
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '1';
+    }
+  });
+
+  function showStatus(text, type) {
+    formStatus.textContent = text;
+    formStatus.className = `form-status ${type}`;
+    formStatus.style.display = 'block';
+  }
+
+  function showErrorWithMailto() {
+    formStatus.textContent = 'Sorry, your message could not be sent right now. Please try again or email directly at ';
+    const link = document.createElement('a');
+    link.href = 'mailto:ritugahlawat02@gmail.com';
+    link.textContent = 'ritugahlawat02@gmail.com';
+    link.style.color = 'inherit';
+    link.style.textDecoration = 'underline';
+    formStatus.appendChild(link);
+    formStatus.appendChild(document.createTextNode('.'));
+    formStatus.className = 'form-status error';
+    formStatus.style.display = 'block';
+  }
+
+  function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+}
+
+/* ==========================================================================
+   4. Interactive Back-to-Top Footer Script
+   ========================================================================== */
+function initBackToTop() {
+  const backToTopBtn = document.getElementById('back-to-top-btn');
+  if (!backToTopBtn) return;
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+}

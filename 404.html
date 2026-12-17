@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | Ritu Gahlawat</title>
+  <link rel="icon" type="image/png"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .not-found-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .not-found-card {
+      max-width: 560px;
+      width: 100%;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 40px var(--accent-glow);
+    }
+
+    .not-found-code {
+      font-family: var(--font-heading);
+      font-size: clamp(4rem, 12vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .not-found-title {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--text-highlight);
+      margin-bottom: 0.75rem;
+    }
+
+    .not-found-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .not-found-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-bg" aria-hidden="true"></div>
+
+  <main class="not-found-page">
+    <div class="not-found-card">
+      <div class="not-found-code gradient-text">404</div>
+      <h1 class="not-found-title">Page Not Found</h1>
+      <p class="not-found-desc">
+        The page you are looking for doesn&apos;t exist or has been moved.
+      </p>
+      <div class="not-found-actions">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href="/#connect" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
